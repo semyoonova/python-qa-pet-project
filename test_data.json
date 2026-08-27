@@ -1,0 +1,6 @@
+{
+  "base_ui_url": "https://practicesoftwaretesting.com",
+  "base_api_url": "https://api.practicesoftwaretesting.com",
+  "products_endpoint": "/products",
+  "target_product_name": "Combination Pliers"
+}

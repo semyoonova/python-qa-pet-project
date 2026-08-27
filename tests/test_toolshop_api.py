@@ -1,33 +1,21 @@
 import logging
+from pages.db_helper import DbHelper
+from pages.api_client import ToolshopApiClient
+from pages.api_models import TestDataConfig
 
 logger = logging.getLogger(__name__)
 
-def test_get_products_and_save_to_db(api_client, db_connection):
-    logger.info("ШАГ 1 [API]: Получение товаров из Toolshop")
-    response = api_client.get(f"{api_client.base_url}/products")
+def test_get_products_and_save_to_db(api_helper: ToolshopApiClient, db_helper: DbHelper, config_dto: TestDataConfig):
+    target_name = config_dto.target_product_name
+
+    logger.info(f"ШАГ 1 [API]: Получение ID товара '{target_name}'")
+    real_product_id = api_helper.find_product_id_by_name(target_name)
+    assert real_product_id is not None, f"Товар '{target_name}' не найден на складе API!"
     
-    assert response.status_code == 200
-    response_json = response.json()
-    products_list = response_json["data"]
+    logger.info("ШАГ 2 [DB]: Сохраняем ID товара")
+    db_helper.cache_product(target_name, real_product_id)
+    id_from_db = db_helper.get_product_id_by_name(target_name)
     
-    first_product = products_list[0]
-    product_name = first_product['name']
-    product_id = first_product['id']
-    logger.info(f"API вернул товар: {product_name} (ID: {product_id})")
-    
-    logger.info("ШАГ 2 [БД]: Сохраняем ID товара в SQLite")
-    cursor = db_connection.cursor()
-    
-    cursor.execute(
-        "INSERT INTO product_cache (product_name, external_id) VALUES (?, ?)", 
-        (product_name, product_id)
-    )
-    db_connection.commit() # Фиксируем транзакцию в файл базы
-    logger.info(f"Товар '{product_name}' успешно закэширован в БД!")
-    
-    cursor.execute("SELECT external_id FROM product_cache WHERE product_name = ?", (product_name,))
-    db_result = cursor.fetchone()
-    
-    assert db_result is not None, "Данные не записались в БД!"
-    assert db_result[0] == product_id
+    assert id_from_db is not None, "Данные не записались в БД!"
+    assert id_from_db == real_product_id
     logger.info("Верификация данных в БД пройдена успешно")
