@@ -2,7 +2,7 @@ from playwright.sync_api import Page
 from typing import Final
 
 class ProductDetailsPage:
-    ADD_TO_CART_BUTTON_SELECTOR: Final[str] = "#btn-add-to-cart"
+    ADD_TO_CART_BUTTON_SELECTOR: Final[str] = "[data-test='add-to-cart']"
     CART_BADGE_SELECTOR: Final[str] = "[data-test='cart-quantity']"
 
     def __init__(self, page: Page):
