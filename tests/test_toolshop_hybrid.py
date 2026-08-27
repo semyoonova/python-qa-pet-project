@@ -4,11 +4,11 @@ from pages.home_page import HomePage
 from pages.product_details_page import ProductDetailsPage
 from pages.db_helper import DbHelper
 from pages.api_client import ToolshopApiClient
-from pages.api_models import TestDataConfig
+from pages.api_models import AppConfig
 
 logger = logging.getLogger(__name__)
 
-def test_product_lifecycle(api_helper: ToolshopApiClient, db_helper: DbHelper, page: Page, config_dto: TestDataConfig):
+def test_product_lifecycle(api_helper: ToolshopApiClient, db_helper: DbHelper, page: Page, config_dto: AppConfig):
     page.set_default_timeout(60000)
     
     home_page = HomePage(page)
@@ -24,8 +24,7 @@ def test_product_lifecycle(api_helper: ToolshopApiClient, db_helper: DbHelper, p
     id_from_db = db_helper.get_product_id_by_name(target_name)
 
     logger.info("ШАГ 3 [UI]: Добавляем товар в корзину")
-    home_page.open(config_dto)
-    home_page.click_on_product(id_from_db)
+    home_page.open_product_directly(config_dto, id_from_db)
     
     details_page.add_to_cart()
     logger.info("Товар успешно добавлен в корзину")

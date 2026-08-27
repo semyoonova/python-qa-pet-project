@@ -1,9 +1,9 @@
 import requests
 from typing import Final, Optional, List, Dict, Any
-from pages.api_models import TestDataConfig
+from pages.api_models import AppConfig
 
 class ToolshopApiClient:
-    def __init__(self, config: TestDataConfig):
+    def __init__(self, config: AppConfig):
         self._HEADER_ACCEPT_KEY: Final[str] = "Accept"
         self._HEADER_ACCEPT_VALUE: Final[str] = "application/json"
         

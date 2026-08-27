@@ -1,11 +1,11 @@
 import logging
 from pages.db_helper import DbHelper
 from pages.api_client import ToolshopApiClient
-from pages.api_models import TestDataConfig
+from pages.api_models import AppConfig
 
 logger = logging.getLogger(__name__)
 
-def test_get_products_and_save_to_db(api_helper: ToolshopApiClient, db_helper: DbHelper, config_dto: TestDataConfig):
+def test_get_products_and_save_to_db(api_helper: ToolshopApiClient, db_helper: DbHelper, config_dto: AppConfig):
     target_name = config_dto.target_product_name
 
     logger.info(f"ШАГ 1 [API]: Получение ID товара '{target_name}'")

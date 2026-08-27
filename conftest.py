@@ -4,7 +4,7 @@ import json
 from collections.abc import Generator 
 from pages.db_helper import DbHelper
 from pages.api_client import ToolshopApiClient
-from pages.api_models import TestDataConfig
+from pages.api_models import AppConfig
 
 logger = logging.getLogger(__name__)
 
@@ -16,13 +16,13 @@ def browser_type_launch_args(browser_type_launch_args):
     }
 
 @pytest.fixture(scope="session")
-def config_dto() -> TestDataConfig:
+def config_dto() -> AppConfig:
     with open("test_data.json", "r", encoding="utf-8") as file:
         raw_json = json.load(file)
-    return TestDataConfig(**raw_json)
+    return AppConfig(**raw_json)
 
 @pytest.fixture(scope="session")
-def api_helper(config_dto: TestDataConfig) -> Generator[ToolshopApiClient, None, None]:
+def api_helper(config_dto: AppConfig) -> Generator[ToolshopApiClient, None, None]:
     logger.info("[SetUp API] Инициализация хелпера Toolshop API")
     helper = ToolshopApiClient(config_dto)
     yield helper
