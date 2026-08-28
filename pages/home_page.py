@@ -18,7 +18,7 @@ class HomePage:
             base_url=config.base_ui_url, 
             product_id=product_id
         )
-        self._page.goto(direct_url)
+        self._page.goto(direct_url, wait_until="load")
 
     def get_product_card_by_id(self, product_id: str) -> Locator:
         dynamic_selector = self.PRODUCT_CARD_SELECTOR_TEMPLATE.format(product_id=product_id)
