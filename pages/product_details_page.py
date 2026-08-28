@@ -11,6 +11,7 @@ class ProductDetailsPage:
         self.cart_badge = page.locator(self.CART_BADGE_SELECTOR)
 
     def add_to_cart(self) -> None:
+        self.add_to_cart_button.wait_for(state = "visible")
         self.add_to_cart_button.click()
 
     def get_cart_badge_text(self) -> str:
